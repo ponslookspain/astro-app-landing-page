@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+
+interface Props {
+  screen: ImageMetadata
+  alt?: string
+  // large: 360 x 744 on desktop (used in the hero and the download section). Default: 300 x 620.
+  large?: boolean
+  class?: string
+  // Extra attributes such as data-reveal are passed through to the frame.
+  [attr: `data-${string}`]: string | undefined
+}
+
+const { screen, alt = '', large = false, class: className, ...rest } = Astro.props
+---
+
+<div
+  {...rest}
+  class:list={[
+    'bg-primary overflow-clip',
+    large
+      ? 'h-[620px] w-[300px] p-[8px] xl:h-[744px] xl:w-[360px] xl:p-[10px]'
+      : 'h-[620px] w-[300px] p-[8px]',
+    className,
+  ]}
+>
+  <Image
+    src={screen}
+    alt={alt}
+    width={568}
+    densities={[1, 2]}
+    class="size-full object-cover"
+    loading="eager"
+  />
+</div>

@@ -1,0 +1,52 @@
+---
+// Small icon set. UI icons are drawn here; the eight spec icons are files in src/assets/icons.
+const specIcons = import.meta.glob('../assets/icons/spec-*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
+interface Props {
+  name: string
+  size?: number
+  class?: string
+}
+
+const { name, size = 20, class: className } = Astro.props
+
+const ui: Record<string, string> = {
+  arrow: '<path d="M7 7h10v10M7 17 17 7"/>',
+  download:
+    '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  // The vertical bar of the plus has a class so the FAQ can turn it into a minus when open.
+  plus: '<path d="M5 12h14"/><path class="plus-v" d="M12 5v14"/>',
+}
+
+const spec = specIcons[`../assets/icons/${name}.svg`]
+---
+
+{
+  spec ? (
+    <span
+      class:list={['block shrink-0 [&>svg]:size-full', className]}
+      style={`width:${size}px;height:${size}px`}
+      aria-hidden="true"
+      set:html={spec}
+    />
+  ) : (
+    <svg
+      class:list={['shrink-0', className]}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      set:html={ui[name]}
+    />
+  )
+}

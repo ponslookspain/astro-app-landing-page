@@ -1,0 +1,24 @@
+---
+import { statement } from '../../content/site'
+
+// The track holds two identical halves and slides left by exactly one half, so the loop never jumps.
+const half = [0, 1, 2, 3]
+---
+
+<section class="overflow-clip bg-primary py-md text-on-primary">
+  <p class="sr-only">{statement}</p>
+  <ul class="marquee-track flex w-max items-center" aria-hidden="true">
+    {
+      [0, 1].map(() =>
+        half.map(() => (
+          <>
+            <li class="t-lg whitespace-nowrap pr-3xl">{statement}</li>
+            <li class="pr-3xl">
+              <span class="block h-[8px] w-[40px] bg-on-primary" />
+            </li>
+          </>
+        )),
+      )
+    }
+  </ul>
+</section>

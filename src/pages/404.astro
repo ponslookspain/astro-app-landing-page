@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'
+import Button from '../components/Button.astro'
+import { notFoundPage } from '../content/site'
+---
+
+<Base title={notFoundPage.title} description={notFoundPage.description}>
+  <section
+    class="flex h-[640px] flex-col md:h-[720px] xl:h-[760px] items-center justify-center gap-2xl bg-surface px-lg py-(--section-y) text-center"
+  >
+    <p class="t-display">{notFoundPage.code}</p>
+    <h1 class="t-lg">{notFoundPage.heading}</h1>
+    <p class="t-body max-w-[260px]">{notFoundPage.text}</p>
+    <Button href={notFoundPage.cta.href} label={notFoundPage.cta.label} />
+  </section>
+</Base>

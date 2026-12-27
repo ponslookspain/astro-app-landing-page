@@ -1,0 +1,41 @@
+---
+import { download, stores, ui } from '../../content/site'
+import StoreButton from '../StoreButton.astro'
+import Phone from '../Phone.astro'
+---
+
+<section
+  id={download.id}
+  class="flex flex-col gap-3xl overflow-clip bg-primary md:gap-lg px-sm pt-(--section-y) text-on-primary h-[1080px] md:h-[720px] md:flex-row md:px-lg xl:h-[760px]"
+>
+  <div class="flex flex-col items-start gap-2xl md:flex-1">
+    <header class="flex flex-col gap-md">
+      <p class="t-label">{download.eyebrow}</p>
+      <h2 class="t-lg">{download.title}</h2>
+    </header>
+    <p class="t-body max-w-[260px]">{download.lead}</p>
+    <div class="flex flex-wrap gap-xs">
+      <StoreButton
+        href={stores.appStore.href}
+        caption={stores.appStore.caption}
+        label={stores.appStore.label}
+        variant="light"
+      />
+      <StoreButton
+        href={stores.googlePlay.href}
+        caption={stores.googlePlay.caption}
+        label={stores.googlePlay.label}
+        variant="light"
+      />
+    </div>
+    <!-- QR code is a ready-made image. Replace src/assets/icons/qr.svg with your own link. -->
+    <div class="hidden items-center gap-md md:flex">
+      <img src={download.qr.src} alt={ui.qrAlt} width="120" height="120" />
+      <p class="t-label">{download.qrCaption}</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col items-center md:flex-1">
+    <Phone screen={download.screen} alt={ui.downloadScreenAlt} large data-reveal="phone" />
+  </div>
+</section>

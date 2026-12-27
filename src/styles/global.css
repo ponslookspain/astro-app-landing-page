@@ -1,0 +1,205 @@
+@import './theme.css';
+
+/* Page rhythm: side padding and section height change with the screen size. */
+:root {
+  --page-x: 15px;
+  --section-y: 57px;
+}
+@media (min-width: 810px) {
+  :root {
+    --page-x: 24px;
+    --section-y: 80px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --section-y: 113px;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    /* Sticky navbar is 64px tall: keep anchor targets below it. */
+    scroll-padding-top: 64px;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings:
+      'blwf' on,
+      'cv03' on,
+      'cv04' on,
+      'cv09' on,
+      'cv11' on;
+    -webkit-font-smoothing: antialiased;
+    font-optical-sizing: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  img {
+    display: block;
+  }
+}
+
+/*
+  Hairlines. They are drawn on top of the box (a pseudo-element), so they never change its size.
+  Use: class="line line-t line-b". Pick the sides you need. Change the color with
+  [--line-color:var(--color-on-primary)].
+*/
+@layer components {
+  .line {
+    position: relative;
+    /* Reset on every box: custom properties inherit, a child must not copy its parent's lines. */
+    --lt: 0px;
+    --lr: 0px;
+    --lb: 0px;
+    --ll: 0px;
+  }
+  .line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 0 solid var(--line-color, var(--color-ink));
+    border-top-width: var(--lt, 0px);
+    border-right-width: var(--lr, 0px);
+    border-bottom-width: var(--lb, 0px);
+    border-left-width: var(--ll, 0px);
+  }
+  .line-t {
+    --lt: 1px;
+  }
+  .line-r {
+    --lr: 1px;
+  }
+  .line-b {
+    --lb: 1px;
+  }
+  .line-l {
+    --ll: 1px;
+  }
+  .line-all {
+    --lt: 1px;
+    --lr: 1px;
+    --lb: 1px;
+    --ll: 1px;
+  }
+}
+
+/* Text styles. Sizes step down on tablet and phone, like the Framer text styles. */
+@layer components {
+  .t-display,
+  .t-lg,
+  .t-md,
+  .t-sm,
+  .t-xs,
+  .t-xxs {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.07em;
+  }
+  .t-display {
+    font-size: 56px;
+    line-height: 0.77;
+  }
+  .t-lg {
+    font-size: 42px;
+    line-height: 0.9;
+  }
+  .t-md {
+    font-size: 30px;
+    line-height: 0.95;
+  }
+  .t-sm {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .t-xs {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .t-xxs {
+    font-size: 16px;
+    line-height: 1.1;
+  }
+  .t-body {
+    font-size: 15px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .t-label {
+    font-size: 15px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 810px) {
+    .t-display {
+      font-size: 104px;
+    }
+    .t-lg {
+      font-size: 56px;
+    }
+    .t-md {
+      font-size: 38px;
+    }
+    .t-sm {
+      font-size: 26px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .t-display {
+      font-size: 150px;
+    }
+    .t-lg {
+      font-size: 75px;
+    }
+    .t-md {
+      font-size: 45px;
+    }
+    .t-sm {
+      font-size: 30px;
+    }
+  }
+}
+
+/* Motion. All of it switches off for people who ask for less motion. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal='phone'] {
+  transform: translateY(160px);
+  transition-duration: 1s;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 64s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

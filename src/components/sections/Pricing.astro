@@ -1,0 +1,103 @@
+---
+import { pricing, ui } from '../../content/site'
+import Button from '../Button.astro'
+import Icon from '../Icon.astro'
+
+const { free, pro } = pricing
+---
+
+<section
+  id={pricing.id}
+  class="flex flex-col gap-2xl bg-surface px-sm py-(--section-y) md:gap-3xl md:px-lg"
+  data-pricing
+>
+  <header class="flex flex-col gap-2xl xl:flex-row xl:items-end xl:justify-between">
+    <div class="flex max-w-[760px] flex-col gap-md">
+      <p class="t-label">{pricing.eyebrow}</p>
+      <h2 class="t-lg">{pricing.title}</h2>
+    </div>
+    <!-- Monthly / Yearly switch. The script below swaps the Pro price. -->
+    <div
+      class="line line-all t-label flex self-start xl:self-end"
+      role="group"
+      aria-label={ui.billingLabel}
+    >
+      <button
+        type="button"
+        class="bg-surface px-md py-xs text-ink aria-pressed:bg-primary aria-pressed:text-on-primary"
+        aria-pressed="true"
+        data-period="monthly"
+      >
+        {pricing.monthly}
+      </button>
+      <button
+        type="button"
+        class="bg-surface px-md py-xs text-ink aria-pressed:bg-primary aria-pressed:text-on-primary"
+        aria-pressed="false"
+        data-period="yearly"
+      >
+        {pricing.yearly}
+      </button>
+    </div>
+  </header>
+
+  <div class="flex flex-col gap-lg md:flex-row">
+    <!-- Free -->
+    <article class="line line-all flex flex-1 flex-col gap-md bg-surface p-md">
+      <h3 class="t-xs">{free.name}</h3>
+      <p class="flex items-end gap-xs">
+        <span class="t-lg">{free.price}</span>
+        <span class="t-label">{free.period}</span>
+      </p>
+      <p class="t-body max-w-[230px]">{free.note}</p>
+      <ul class="line line-t">
+        {
+          free.features.map((feature) => (
+            <li class="line line-b t-label flex items-center gap-xs py-xs">
+              <Icon name="check" size={16} />
+              <span>{feature}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={free.cta.href} label={free.cta.label} class="w-full" />
+    </article>
+
+    <!-- Pro -->
+    <article class="line line-all flex flex-1 flex-col gap-md bg-primary p-md text-on-primary">
+      <h3 class="t-xs">{pro.name}</h3>
+      <p class="flex items-end gap-xs">
+        <span class="t-lg" data-price>{pro.monthly.price}</span>
+        <span class="t-label" data-period-label>{pro.monthly.period}</span>
+      </p>
+      <p class="t-body max-w-[230px]">{pro.note}</p>
+      <ul class="line line-t [--line-color:var(--color-on-primary)]">
+        {
+          pro.features.map((feature) => (
+            <li class="line line-b t-label flex items-center gap-xs py-xs">
+              <Icon name="check" size={16} />
+              <span>{feature}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={pro.cta.href} label={pro.cta.label} variant="outline" class="w-full" />
+    </article>
+  </div>
+</section>
+
+<script define:vars={{ prices: { monthly: pricing.pro.monthly, yearly: pricing.pro.yearly } }}>
+  const root = document.querySelector('[data-pricing]')
+  const price = root.querySelector('[data-price]')
+  const label = root.querySelector('[data-period-label]')
+  const buttons = root.querySelectorAll('[data-period]')
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const period = button.dataset.period
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)))
+      price.textContent = prices[period].price
+      label.textContent = prices[period].period
+    })
+  })
+</script>

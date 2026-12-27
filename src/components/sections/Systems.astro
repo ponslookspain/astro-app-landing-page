@@ -1,0 +1,32 @@
+---
+import { systems } from '../../content/site'
+import Phone from '../Phone.astro'
+---
+
+<section
+  id={systems.id}
+  class="flex flex-col bg-surface px-sm py-3xl md:px-lg md:pb-0 md:pt-(--section-y)"
+>
+  <header class="flex max-w-[700px] flex-col gap-md">
+    <p class="t-label">{systems.eyebrow}</p>
+    <h2 class="t-lg">{systems.title}</h2>
+  </header>
+
+  {
+    systems.blocks.map((block) => (
+      <div class="flex flex-col gap-2xl pt-3xl md:flex-row md:gap-lg md:py-5xl">
+        <div class="flex flex-col items-start md:h-[734px] md:flex-1">
+          <div class="flex max-w-[400px] flex-col gap-md md:sticky md:top-[180px]" data-reveal>
+            <p class="t-lg">{block.number}</p>
+            <p class="t-label">{block.label}</p>
+            <h3 class="t-md">{block.title}</h3>
+            <p class="t-body max-w-[230px]">{block.text}</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center md:h-[734px] md:flex-1">
+          <Phone screen={block.screen} alt={block.label} class="md:sticky md:top-[100px]" />
+        </div>
+      </div>
+    ))
+  }
+</section>

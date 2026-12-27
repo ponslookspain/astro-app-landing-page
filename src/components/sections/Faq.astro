@@ -1,0 +1,37 @@
+---
+import Icon from '../Icon.astro'
+
+interface Props {
+  id?: string
+  eyebrow: string
+  title: string
+  items: { q: string; a: string }[]
+}
+
+const { id, eyebrow, title, items } = Astro.props
+---
+
+<section
+  id={id}
+  class="flex flex-col gap-2xl bg-surface px-sm py-(--section-y) md:px-lg xl:flex-row xl:gap-lg"
+>
+  <header class="flex flex-col gap-md xl:flex-1">
+    <p class="t-label">{eyebrow}</p>
+    <h2 class="t-lg">{title}</h2>
+  </header>
+
+  <!-- Native <details>: opens and closes without any JavaScript. name="faq" keeps one open at a time. -->
+  <div class="line line-b xl:flex-1">
+    {
+      items.map((item) => (
+        <details name="faq" class="line line-t group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-md pb-[16px] pt-[20px] [&::-webkit-details-marker]:hidden">
+            <h3 class="t-xxs">{item.q}</h3>
+            <Icon name="plus" size={20} class="group-open:[&_.plus-v]:hidden" />
+          </summary>
+          <p class="t-body max-w-[320px] pb-md">{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

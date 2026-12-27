@@ -1,0 +1,33 @@
+---
+import { specs } from '../../content/site'
+import Icon from '../Icon.astro'
+---
+
+<section
+  id={specs.id}
+  class="flex flex-col gap-2xl bg-surface px-sm py-(--section-y) md:gap-3xl md:px-lg"
+>
+  <header class="flex flex-col gap-md">
+    <p class="t-label">{specs.eyebrow}</p>
+    <h2 class="t-lg">{specs.title}</h2>
+  </header>
+
+  <!-- The grid draws the top and left line, every cell draws its right and bottom line. -->
+  <ul class="line line-t line-l grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+    {
+      specs.items.map((item, index) => (
+        <li class="line line-r line-b flex h-[320px] flex-col gap-3xl overflow-clip p-md transition-colors duration-300 hover:bg-primary hover:text-on-primary">
+          <div class="flex items-center justify-between">
+            <span class="t-label">{String(index + 1).padStart(2, '0')}</span>
+            <Icon name={item.icon} size={24} />
+          </div>
+          <div class="flex flex-1 flex-col items-start justify-end gap-sm">
+            <h3 class="t-xxs">{item.title}</h3>
+            <p class="t-body max-w-[230px]">{item.text}</p>
+            <p class="t-sm">{item.value}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

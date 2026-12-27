@@ -1,0 +1,22 @@
+---
+import { steps } from '../../content/site'
+---
+
+<section class="flex flex-col gap-2xl bg-surface px-sm py-(--section-y) md:gap-3xl md:px-lg">
+  <header class="flex max-w-[760px] flex-col gap-md">
+    <p class="t-label">{steps.eyebrow}</p>
+    <h2 class="t-lg">{steps.title}</h2>
+  </header>
+
+  <ol class="flex flex-col gap-2xl md:flex-row md:gap-lg">
+    {
+      steps.items.map((step, index) => (
+        <li class="line flex flex-1 flex-col gap-md px-md md:[--ll:1px]" data-reveal>
+          <p class="t-lg">{index + 1}</p>
+          <h3 class="t-xs">{step.title}</h3>
+          <p class="t-body max-w-[230px]">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

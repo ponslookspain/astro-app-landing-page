@@ -1,0 +1,76 @@
+---
+import { site, nav, ui } from '../content/site'
+import Button from './Button.astro'
+---
+
+<header class="sticky top-0 z-50 bg-surface">
+  <nav aria-label={ui.navLabel}>
+    <div class="line line-b flex h-16 items-center justify-between px-lg">
+      <a href="/" class="t-xs underline underline-offset-4">{site.name.toUpperCase()}</a>
+
+      <ul class="t-label hidden items-center gap-md md:flex xl:gap-xl">
+        {
+          nav.links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="hidden md:block">
+        <Button href={nav.cta.href} label={nav.cta.label} />
+      </div>
+
+      <button
+        type="button"
+        class="t-label h-[37px] md:hidden"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+        data-menu-toggle
+      >
+        <span data-menu-open>{nav.menu}</span>
+        <span data-menu-close hidden>{nav.close}</span>
+      </button>
+    </div>
+
+    <!-- Phone and tablet menu -->
+    <div id="nav-drawer" hidden class="bg-primary px-lg pb-3xl pt-md text-on-primary md:hidden">
+      <ul class="flex flex-col">
+        {
+          nav.links.map((link) => (
+            <li class="line line-b [--line-color:var(--color-on-primary)]">
+              <a href={link.href} class="t-md block py-md">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="pt-md">
+        <Button href={nav.cta.href} label={nav.cta.label} variant="outline" class="w-full" />
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
+  const drawer = document.getElementById('nav-drawer')
+  const openLabel = toggle?.querySelector<HTMLElement>('[data-menu-open]')
+  const closeLabel = toggle?.querySelector<HTMLElement>('[data-menu-close]')
+
+  function setOpen(open: boolean) {
+    if (!toggle || !drawer || !openLabel || !closeLabel) return
+    toggle.setAttribute('aria-expanded', String(open))
+    drawer.hidden = !open
+    openLabel.hidden = open
+    closeLabel.hidden = !open
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+  // Close the menu after tapping a link, so anchors scroll to the section.
+  drawer?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false)
+  })
+</script>

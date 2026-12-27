@@ -1,0 +1,16 @@
+---
+import { press } from '../../content/site'
+---
+
+<section class="flex flex-col gap-md bg-surface px-sm py-3xl md:px-lg">
+  <p class="t-label">{press.label}</p>
+  <ul class="line line-t line-b grid grid-cols-2 md:flex md:flex-wrap">
+    {
+      press.names.map((name) => (
+        <li class="t-xxs flex min-h-[80px] md:flex-[1_0_160px] items-center justify-center p-md">
+          {name}
+        </li>
+      ))
+    }
+  </ul>
+</section>

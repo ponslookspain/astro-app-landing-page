@@ -1,0 +1,32 @@
+---
+import { credit, site, footer } from '../content/site'
+---
+
+<footer class="line line-t flex flex-col gap-3xl bg-surface px-lg pb-lg pt-3xl md:gap-5xl">
+  <div class="flex flex-wrap gap-x-lg gap-y-3xl xl:flex-nowrap">
+    <div class="flex basis-full flex-col gap-md xl:flex-[2_1_0%]">
+      <p class="t-lg">{site.name.toUpperCase()}</p>
+      <p class="t-body max-w-[230px]">{footer.tagline}</p>
+    </div>
+    {
+      footer.columns.map((column) => (
+        <div class="flex min-w-[160px] flex-1 flex-col gap-sm">
+          <p class="t-xxs">{column.title}</p>
+          {column.links.map((link) => (
+            <a href={link.href} class="t-label self-start">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <div
+    class="line line-t t-label flex flex-col gap-xs pt-md md:flex-row md:items-center md:justify-between"
+  >
+    <p>{footer.copyright}</p>
+    {credit && <a href={credit.href} target="_blank" rel="nofollow noopener">{credit.label}</a>}
+    <p>{footer.coordinates}</p>
+  </div>
+</footer>

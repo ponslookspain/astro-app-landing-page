@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  href: string
+  caption: string
+  label: string
+  // dark: black button. light: white button, for black sections.
+  variant?: 'dark' | 'light'
+}
+
+const { href, caption, label, variant = 'dark' } = Astro.props
+
+const variants = {
+  dark: 'bg-primary text-on-primary border-primary',
+  light: 'bg-surface text-ink border-surface',
+}
+---
+
+<a
+  href={href}
+  class:list={[
+    'flex h-[61px] w-[200px] items-center gap-sm border px-md py-xs',
+    'transition-opacity duration-[400ms] hover:opacity-85 active:opacity-70',
+    variants[variant],
+  ]}
+>
+  <Icon name="download" size={20} />
+  <span class="flex flex-1 flex-col gap-[6px] whitespace-nowrap">
+    <span class="t-label">{caption}</span>
+    <span class="t-xxs">{label}</span>
+  </span>
+</a>

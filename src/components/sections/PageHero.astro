@@ -1,0 +1,18 @@
+---
+// Centered title block for the Support and Legal pages.
+interface Props {
+  eyebrow: string
+  title: string
+  sub: string
+}
+
+const { eyebrow, title, sub } = Astro.props
+---
+
+<section
+  class="line line-b flex flex-col items-center gap-md bg-surface px-sm pb-[calc(var(--section-y)+57px)] pt-(--section-y) text-center md:px-lg xl:h-[421px] xl:pb-0"
+>
+  <p class="t-label">{eyebrow}</p>
+  <h1 class="t-lg">{title}</h1>
+  <p class="t-label">{sub}</p>
+</section>

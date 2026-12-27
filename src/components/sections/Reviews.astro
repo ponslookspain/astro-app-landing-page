@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets'
+import { reviews } from '../../content/site'
+---
+
+<section
+  id={reviews.id}
+  class="flex flex-col gap-2xl bg-surface px-sm py-(--section-y) md:gap-3xl md:px-lg"
+>
+  <header class="flex max-w-[760px] flex-col gap-md">
+    <p class="t-label">{reviews.eyebrow}</p>
+    <h2 class="t-lg">{reviews.title}</h2>
+  </header>
+
+  <ul class="grid grid-cols-1 gap-x-lg gap-y-2xl md:grid-cols-2 md:gap-y-3xl xl:grid-cols-3">
+    {
+      reviews.quotes.map((quote) => (
+        <li>
+          <figure class="flex max-w-[300px] flex-col gap-md">
+            <blockquote class="t-xxs">{quote.text}</blockquote>
+            <figcaption class="flex items-center gap-sm">
+              <Image
+                src={quote.avatar}
+                alt=""
+                width={40}
+                height={40}
+                densities={[2]}
+                class="size-[40px] object-cover"
+              />
+              <span class="t-label flex flex-col gap-[6px]">
+                <span>{quote.name}</span>
+                <span>{quote.route}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>

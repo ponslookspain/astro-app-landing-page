@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets'
+import { field } from '../../content/site'
+---
+
+<section class="flex flex-col gap-md bg-surface pb-2xl md:pb-3xl">
+  <div
+    class="relative flex h-[560px] flex-col justify-between overflow-clip p-sm md:h-[640px] md:p-lg xl:h-[760px]"
+  >
+    <Image
+      src={field.photo}
+      alt=""
+      widths={[800, 1440, 2400]}
+      sizes="100vw"
+      class="absolute inset-0 size-full object-cover"
+    />
+    <div class="t-label relative flex items-start justify-between">
+      <p class="bg-surface">{field.label}</p>
+      <p class="bg-surface">{field.place}</p>
+    </div>
+    <div class="relative flex bg-surface p-sm md:max-w-[600px] md:p-md xl:max-w-[720px]">
+      <h2 class="t-lg flex-1" data-reveal>{field.title}</h2>
+    </div>
+  </div>
+  <div class="px-sm md:px-lg">
+    <p class="t-body max-w-[260px]">{field.caption}</p>
+  </div>
+</section>

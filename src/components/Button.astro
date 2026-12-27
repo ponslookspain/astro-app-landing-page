@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  href: string
+  label: string
+  // primary: black, turns white on hover. outline: white, turns black on hover.
+  variant?: 'primary' | 'outline'
+  arrow?: boolean
+  class?: string
+}
+
+const { href, label, variant = 'primary', arrow = true, class: className } = Astro.props
+
+const variants = {
+  primary: 'bg-primary text-on-primary hover:bg-surface hover:text-ink',
+  outline: 'bg-surface text-ink hover:bg-primary hover:text-on-primary',
+}
+---
+
+<a
+  href={href}
+  class:list={[
+    't-label inline-flex h-[38px] items-center justify-center gap-xs border border-primary px-[19px]',
+    'transition-colors duration-[400ms] active:opacity-80',
+    variants[variant],
+    className,
+  ]}
+>
+  <span>{label}</span>
+  {arrow && <Icon name="arrow" size={16} />}
+</a>

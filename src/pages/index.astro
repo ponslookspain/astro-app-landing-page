@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro'
+import Hero from '../components/sections/Hero.astro'
+import Statement from '../components/sections/Statement.astro'
+import Press from '../components/sections/Press.astro'
+import Specs from '../components/sections/Specs.astro'
+import Systems from '../components/sections/Systems.astro'
+import Field from '../components/sections/Field.astro'
+import Steps from '../components/sections/Steps.astro'
+import Stats from '../components/sections/Stats.astro'
+import Reviews from '../components/sections/Reviews.astro'
+import Pricing from '../components/sections/Pricing.astro'
+import Faq from '../components/sections/Faq.astro'
+import Download from '../components/sections/Download.astro'
+import { faq } from '../content/site'
+---
+
+<Base>
+  <Hero />
+  <Statement />
+  <Press />
+  <Specs />
+  <Systems />
+  <Field />
+  <Steps />
+  <Stats />
+  <Reviews />
+  <Pricing />
+  <Faq {...faq} />
+  <Download />
+</Base>
