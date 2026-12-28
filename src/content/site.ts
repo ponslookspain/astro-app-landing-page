@@ -343,7 +343,7 @@ export const supportPage = {
     title: 'WRITE TO BASE CAMP.',
     text: 'Bug, billing or a route that will not import. Tell us what happened and which phone you use.',
     emailLabel: 'EMAIL',
-    email: 'support@alpine.app',
+    email: 'support@example.com',
     responseLabel: 'RESPONSE TIME',
     response: 'WITHIN 24 HOURS, 7 DAYS A WEEK',
   },
@@ -398,7 +398,7 @@ export const legalPage = {
           title: 'YOUR RIGHTS',
           text: 'You can export or delete all of your data from the app settings. Deletion is permanent after 30 days.',
         },
-        { title: 'CONTACT', text: 'privacy@alpine.app' },
+        { title: 'CONTACT', text: 'privacy@example.com' },
       ],
     },
     {
